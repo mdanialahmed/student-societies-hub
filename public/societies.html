@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Societies | Student Societies Hub | University of Dundee</title>
+  <meta name="description" content="Browse University of Dundee student societies and their activities.">
+  <meta name="theme-color" content="#4365e2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Main header & navigation -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="University of Dundee Student Societies Hub – Home">
+        <span class="brand__mark"><img src="uni logo.png" alt="" width="50" height="45"></span>
+        <span class="brand__text">
+          <span class="brand__uni">University of Dundee</span>
+          <span class="brand__name">Student Societies Hub</span>
+        </span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open main menu">
+      <label for="nav-toggle" class="nav-toggle-label"><span class="bars" aria-hidden="true"></span> Menu</label>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="societies.html" aria-current="page">Societies</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="events.html">Event Booking</a></li>
+          <li class="nav-cta"><a class="btn btn--primary" href="membership.html#join-form">Join a society</a></li>
+        </ul>
+      </nav>
+
+      <!-- Profile icon and menu, filled in by js/common.js -->
+      <div class="account" id="account"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb">
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">Societies</li>
+        </ol>
+        <h1>Student societies</h1>
+        <p>Browse our societies, see what they do and join the ones that suit you.</p>
+      </div>
+    </section>
+
+    <section class="section section--grey">
+      <div class="container">
+        <!-- Search / filter bar (backend can use GET parameters ?q=&category=) -->
+        <form class="filter-bar" action="societies.html" method="get" role="search">
+          <div class="form-group">
+            <label for="q">Search societies</label>
+            <input type="search" id="q" name="q" placeholder="e.g. music, coding, debate">
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option value="">All categories</option>
+              <option value="academic">Academic</option>
+              <option value="arts">Arts &amp; Culture</option>
+              <option value="cultural">Cultural</option>
+              <option value="sport">Sport &amp; Recreation</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--primary">Search</button>
+        </form>
+
+        <p class="result-count" style="margin-bottom:var(--s-3)">Showing <strong>6</strong> societies</p>
+
+        <!-- Society list – content is rendered from MySQL by the backend -->
+        <div class="grid grid--3" id="society-list">
+            <!-- Society card: backend renders one per row of the "societies" table -->
+            <article class="card card--media-top">
+              <div class="card__media"><img src="society-computing.jpg" alt="Members of the Computing and Tech Society at a meeting" loading="lazy" width="800" height="500"></div>
+              <div class="card__body">
+                <span class="tag">Academic</span>
+                <h3>Computing &amp; Tech Society</h3>
+                <p>Hackathons, coding workshops and industry talks for anyone curious about technology – no experience needed.</p>
+                <ul class="chips" aria-label="Activities"><li>Hackathons</li><li>Workshops</li><li>Tech talks</li></ul>
+                <ul class="meta-list">
+                  <li><strong>Meets</strong> Wednesdays, 6pm</li>
+                  <li><strong>Venue</strong> Queen Mother Building</li>
+                  <li><strong>Members</strong> 142</li>
+                </ul>
+                <div class="card__footer">
+                  <a class="btn btn--primary" href="membership.html?society=computing#join-form">Join Now <span class="arrow" aria-hidden="true">→</span></a>
+                  <a class="link-arrow" href="events.html">Events</a>
+                </div>
+              </div>
+            </article>
+            <!-- Society card: backend renders one per row of the "societies" table -->
+            <article class="card card--media-top">
+              <div class="card__media"><img src="images/society-drama.jpg" alt="Members of the Drama Society at a meeting" loading="lazy" width="800" height="500"></div>
+              <div class="card__body">
+                <span class="tag">Arts &amp; Culture</span>
+                <h3>Drama Society</h3>
+                <p>Act, direct, design sets or run backstage. We stage two full productions and a comedy night every semester.</p>
+                <ul class="chips" aria-label="Activities"><li>Productions</li><li>Improv</li><li>Backstage</li></ul>
+                <ul class="meta-list">
+                  <li><strong>Meets</strong> Tuesdays, 7pm</li>
+                  <li><strong>Venue</strong> Bonar Hall</li>
+                  <li><strong>Members</strong> 96</li>
+                </ul>
+                <div class="card__footer">
+                  <a class="btn btn--primary" href="membership.html?society=drama#join-form">Join Now <span class="arrow" aria-hidden="true">→</span></a>
+                  <a class="link-arrow" href="events.html">Events</a>
+                </div>
+              </div>
+            </article>
+            <!-- Society card: backend renders one per row of the "societies" table -->
+            <article class="card card--media-top">
+              <div class="card__media"><img src="images/society-photography.jpg" alt="Members of the Photography Society at a meeting" loading="lazy" width="800" height="500"></div>
+              <div class="card__body">
+                <span class="tag">Arts &amp; Culture</span>
+                <h3>Photography Society</h3>
+                <p>Photo walks around Dundee's waterfront, darkroom sessions and an end-of-year exhibition of members' work.</p>
+                <ul class="chips" aria-label="Activities"><li>Photo walks</li><li>Editing</li><li>Exhibitions</li></ul>
+                <ul class="meta-list">
+                  <li><strong>Meets</strong> Thursdays, 5pm</li>
+                  <li><strong>Venue</strong> DJCAD</li>
+                  <li><strong>Members</strong> 78</li>
+                </ul>
+                <div class="card__footer">
+                  <a class="btn btn--primary" href="membership.html?society=photography#join-form">Join Now <span class="arrow" aria-hidden="true">→</span></a>
+                  <a class="link-arrow" href="events.html">Events</a>
+                </div>
+              </div>
+            </article>
+            <!-- Society card: backend renders one per row of the "societies" table -->
+            <article class="card card--media-top">
+              <div class="card__media"><img src="images/society-debating.jpg" alt="Members of the Debating Society at a meeting" loading="lazy" width="800" height="500"></div>
+              <div class="card__body">
+                <span class="tag">Academic</span>
+                <h3>Debating Society</h3>
+                <p>Sharpen your public speaking with weekly debates and compete in national university tournaments.</p>
+                <ul class="chips" aria-label="Activities"><li>Weekly debates</li><li>Competitions</li><li>Public speaking</li></ul>
+                <ul class="meta-list">
+                  <li><strong>Meets</strong> Mondays, 6:30pm</li>
+                  <li><strong>Venue</strong> Dalhousie Building</li>
+                  <li><strong>Members</strong> 64</li>
+                </ul>
+                <div class="card__footer">
+                  <a class="btn btn--primary" href="membership.html?society=debating#join-form">Join Now <span class="arrow" aria-hidden="true">→</span></a>
+                  <a class="link-arrow" href="events.html">Events</a>
+                </div>
+              </div>
+            </article>
+            <!-- Society card: backend renders one per row of the "societies" table -->
+            <article class="card card--media-top">
+              <div class="card__media"><img src="images/society-international.jpg" alt="Members of the International Students Society at a meeting" loading="lazy" width="800" height="500"></div>
+              <div class="card__body">
+                <span class="tag">Cultural</span>
+                <h3>International Students Society</h3>
+                <p>A home from home: cultural nights, city trips and language exchange for students from every corner of the world.</p>
+                <ul class="chips" aria-label="Activities"><li>Culture nights</li><li>Trips</li><li>Language exchange</li></ul>
+                <ul class="meta-list">
+                  <li><strong>Meets</strong> Fridays, 6pm</li>
+                  <li><strong>Venue</strong> Students' Association</li>
+                  <li><strong>Members</strong> 210</li>
+                </ul>
+                <div class="card__footer">
+                  <a class="btn btn--primary" href="membership.html?society=international#join-form">Join Now <span class="arrow" aria-hidden="true">→</span></a>
+                  <a class="link-arrow" href="events.html">Events</a>
+                </div>
+              </div>
+            </article>
+            <!-- Society card: backend renders one per row of the "societies" table -->
+            <article class="card card--media-top">
+              <div class="card__media"><img src="images/society-music.jpg" alt="Members of the Music Society at a meeting" loading="lazy" width="800" height="500"></div>
+              <div class="card__body">
+                <span class="tag">Arts &amp; Culture</span>
+                <h3>Music Society</h3>
+                <p>Jam sessions, open-mic nights and an orchestra and choir that perform across the city.</p>
+                <ul class="chips" aria-label="Activities"><li>Open mic</li><li>Choir</li><li>Orchestra</li></ul>
+                <ul class="meta-list">
+                  <li><strong>Meets</strong> Thursdays, 7pm</li>
+                  <li><strong>Venue</strong> Chaplaincy Centre</li>
+                  <li><strong>Members</strong> 118</li>
+                </ul>
+                <div class="card__footer">
+                  <a class="btn btn--primary" href="membership.html?society=music#join-form">Join Now <span class="arrow" aria-hidden="true">→</span></a>
+                  <a class="link-arrow" href="events.html">Events</a>
+                </div>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="quote">
+          <p>“Joining the International Students Society in my first week was the best decision I made – it's how I met my closest friends in Dundee.”</p>
+          <cite>— Second-year Life Sciences student</cite>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--navy cta-band">
+      <div class="container">
+        <div>
+          <h2>Can't find your society?</h2>
+          <p>Start your own with three friends and support from the Hub.</p>
+        </div>
+        <a class="btn btn--light" href="start-society.html">Start a society</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img src="uni logo.png" alt="University of Dundee" width = "50" height = "45">
+          <span class="brand__text">
+            <span class="brand__uni">University of Dundee</span>
+            <span class="brand__name">Student Societies Hub</span>
+          </span>
+        </a>
+        <address>
+          University of Dundee<br>
+          Nethergate, Dundee<br>
+          DD1 4HN, Scotland, UK<br>
+          <a href="mailto:societies@dundee.ac.uk">societies@dundee.ac.uk</a>
+        </address>
+        <div class="social" aria-label="Social media">
+          <a href="https://www.facebook.com/UniversityofDundee" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/dundeeuni/" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+          <a href="https://www.youtube.com/universityofdundee" target="_blank" rel="noopener" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="societies.html">All societies</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="events.html">Event booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get involved</h2>
+        <ul>
+          <li><a href="membership.html#join-form">Join a society</a></li>
+          <li><a href="events.html#booking">Book an event</a></li>
+          <li><a href="start-society.html">Start a new society</a></li>
+          <li><a href="committee-resources.html">Committee resources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
+          <li><a href="contact.html">Contact us</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="cookies.html">Cookie preferences</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>University</h2>
+        <ul>
+          <li><a href="https://www.dundee.ac.uk/students" target="_blank" rel="noopener noreferrer">Students</a></li>
+          <li><a href="https://www.dundee.ac.uk/staff" target="_blank" rel="noopener noreferrer">Staff</a></li>
+          <li><a href="https://www.dundee.ac.uk/alumni" target="_blank" rel="noopener noreferrer">Alumni</a></li>
+          <li><a href="https://www.dundee.ac.uk/parents" target="_blank" rel="noopener noreferrer">Parents</a></li>
+          <li><a href="https://www.dundee.ac.uk" target="_blank" rel="noopener noreferrer">University website</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 University of Dundee Student Societies Hub &middot; IC20028 group project</p>
+        <a class="back-top" href="#top">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/common.js"></script>
+  <script src="js/societies.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

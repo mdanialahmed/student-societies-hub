@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event booking | Student Societies Hub | University of Dundee</title>
+  <meta name="description" content="Book places at University of Dundee student society events.">
+  <meta name="theme-color" content="#4365e2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Main header & navigation -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="University of Dundee Student Societies Hub – Home">
+        <span class="brand__mark"><img src="uni logo.png" alt="" width="50" height="45"></span>
+        <span class="brand__text">
+          <span class="brand__uni">University of Dundee</span>
+          <span class="brand__name">Student Societies Hub</span>
+        </span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open main menu">
+      <label for="nav-toggle" class="nav-toggle-label"><span class="bars" aria-hidden="true"></span> Menu</label>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="societies.html">Societies</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="events.html" aria-current="page">Event Booking</a></li>
+          <li class="nav-cta"><a class="btn btn--primary" href="membership.html#join-form">Join a society</a></li>
+        </ul>
+      </nav>
+
+      <!-- Profile icon and menu, filled in by js/common.js -->
+      <div class="account" id="account"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb">
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">Event booking</li>
+        </ol>
+        <h1>Book a society event</h1>
+        <p>Reserve your place at upcoming society events. You can book events run by the societies you have joined.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split" style="align-items:start">
+          <div>
+            <div class="section-head" style="margin-bottom:var(--s-3)">
+              <span class="eyebrow">What's on</span>
+              <h2 class="rule">Upcoming events</h2>
+              <p>Pick an event, then complete the booking form.</p>
+            </div>
+            <div class="event-list">
+          <!-- Event item: backend renders one per row of the "events" table -->
+          <article class="event-item">
+            <div class="event-date" aria-hidden="true"><span class="d">12</span><span class="m">Dec</span></div>
+            <div>
+              <span class="tag">Computing &amp; Tech Society</span>
+              <h3>Winter Hackathon</h3>
+              <p>10:00 – 18:00 · Queen Mother Building</p>
+              <p class="places">18 places left</p>
+            </div>
+          </article>
+          <!-- Event item: backend renders one per row of the "events" table -->
+          <article class="event-item">
+            <div class="event-date" aria-hidden="true"><span class="d">14</span><span class="m">Dec</span></div>
+            <div>
+              <span class="tag">Music Society</span>
+              <h3>Christmas Open Mic Night</h3>
+              <p>19:00 – 22:00 · Students' Association</p>
+              <p class="places">42 places left</p>
+            </div>
+          </article>
+          <!-- Event item: backend renders one per row of the "events" table -->
+          <article class="event-item">
+            <div class="event-date" aria-hidden="true"><span class="d">17</span><span class="m">Dec</span></div>
+            <div>
+              <span class="tag">Photography Society</span>
+              <h3>Waterfront Photo Walk</h3>
+              <p>13:00 – 15:30 · V&amp;A Dundee</p>
+              <p class="places places--low">6 places left</p>
+            </div>
+          </article>
+          <!-- Event item: backend renders one per row of the "events" table -->
+          <article class="event-item">
+            <div class="event-date" aria-hidden="true"><span class="d">20</span><span class="m">Jan</span></div>
+            <div>
+              <span class="tag">International Students Society</span>
+              <h3>Global Food Festival</h3>
+              <p>17:00 – 21:00 · Main Library foyer</p>
+              <p class="places">75 places left</p>
+            </div>
+          </article>
+          <!-- Event item: backend renders one per row of the "events" table -->
+          <article class="event-item">
+            <div class="event-date" aria-hidden="true"><span class="d">23</span><span class="m">Jan</span></div>
+            <div>
+              <span class="tag">Debating Society</span>
+              <h3>Beginners' Debate Workshop</h3>
+              <p>18:30 – 20:00 · Dalhousie Building</p>
+              <p class="places">25 places left</p>
+            </div>
+          </article>
+            </div>
+          </div>
+
+          <!-- ===== Booking form ===== -->
+          <div class="form-card" id="booking">
+            <!-- SUCCESS MESSAGE – backend: remove "hidden" after saving the booking to MySQL -->
+            <div class="alert alert--success" role="status" id="booking-success" hidden>
+              <span class="alert__icon" aria-hidden="true">✔</span>
+              <div><h3>Booking Successful</h3><p>Your place is reserved. Check your email for details.</p></div>
+            </div>
+            <div class="alert alert--error" role="alert" id="booking-error" hidden>
+              <span class="alert__icon" aria-hidden="true">!</span>
+              <div><h3>There is a problem</h3><p>Please check the highlighted fields and try again.</p></div>
+            </div>
+
+            <h2>Reserve your place</h2>
+          <div id="booking-login" hidden>
+            <p>Please log in or sign up to book an event. You only need to enter your details once.</p>
+            <div class="form-actions">
+              <a class="btn btn--primary" id="booking-login-link" href="login.html">Log in</a>
+              <a class="btn btn--secondary" id="booking-signup-link" href="signup.html">Sign up</a>
+            </div>
+          </div>
+
+            <div id="booking-account" hidden>
+            <p class="form-intro">Booking as <strong id="booking-details"></strong></p>
+
+            <!-- Backend: set action to your API route, e.g. action="/api/bookings" -->
+            <form action="#" method="post" id="booking-form">
+              <div class="form-group">
+                <label for="b_event">Select society event <span class="req">*</span></label>
+                <!-- Backend: populate options from the "events" table -->
+                <select id="b_event" name="event" required>
+                  <option value="">Choose an event</option>
+                  <option value="hackathon">Winter Hackathon – Computing &amp; Tech Society (12 Dec)</option>
+                  <option value="open-mic">Christmas Open Mic Night – Music Society (14 Dec)</option>
+                  <option value="photo-walk">Waterfront Photo Walk – Photography Society (17 Dec)</option>
+                  <option value="food-festival">Global Food Festival – International Students Society (20 Jan)</option>
+                  <option value="debate-workshop">Beginners' Debate Workshop – Debating Society (23 Jan)</option>
+                </select>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="b_date">Date <span class="req">*</span></label>
+                  <input type="date" id="b_date" name="event_date" required min="2026-12-01">
+                </div>
+                <div class="form-group">
+                  <label for="b_time">Time <span class="req">*</span></label>
+                  <input type="time" id="b_time" name="event_time" required>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn--primary btn--block">Confirm booking <span class="arrow" aria-hidden="true">→</span></button>
+              </div>
+              <p class="form-note">You can only book events of societies you have joined. <a href="membership.html#join-form">Join another society</a>.</p>
+            </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--grey">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <span class="eyebrow">Good to know</span>
+          <h2 class="rule">Booking information</h2>
+        </div>
+        <div class="grid grid--3">
+          <div class="feature"><div class="feature__icon" aria-hidden="true">✉</div><h3>Confirmation</h3><p>You'll see a confirmation on screen and receive an email.</p></div>
+          <div class="feature"><div class="feature__icon" aria-hidden="true">↺</div><h3>Cancellations</h3><p>Can't make it? Cancel at least 24 hours before so someone else can go.</p></div>
+          <div class="feature"><div class="feature__icon" aria-hidden="true">♿</div><h3>Accessibility</h3><p>Tell the organisers about any access needs and they'll help.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          
+<img src="uni logo.png" alt="University of Dundee" width = "50" height = "45">
+          <span class="brand__text">
+            <span class="brand__uni">University of Dundee</span>
+            <span class="brand__name">Student Societies Hub</span>
+          </span>
+        </a>
+        <address>
+          University of Dundee<br>
+          Nethergate, Dundee<br>
+          DD1 4HN, Scotland, UK<br>
+          <a href="mailto:societies@dundee.ac.uk">societies@dundee.ac.uk</a>
+        </address>
+        <div class="social" aria-label="Social media">
+          <a href="https://www.facebook.com/UniversityofDundee" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/dundeeuni/" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+          <a href="https://www.youtube.com/universityofdundee" target="_blank" rel="noopener" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="societies.html">All societies</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="events.html">Event booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get involved</h2>
+        <ul>
+          <li><a href="membership.html#join-form">Join a society</a></li>
+          <li><a href="events.html#booking">Book an event</a></li>
+          <li><a href="start-society.html">Start a new society</a></li>
+          <li><a href="committee-resources.html">Committee resources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
+          <li><a href="contact.html">Contact us</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="cookies.html">Cookie preferences</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>University</h2>
+        <ul>
+          <li><a href="https://www.dundee.ac.uk/students" target="_blank" rel="noopener noreferrer">Students</a></li>
+          <li><a href="https://www.dundee.ac.uk/staff" target="_blank" rel="noopener noreferrer">Staff</a></li>
+          <li><a href="https://www.dundee.ac.uk/alumni" target="_blank" rel="noopener noreferrer">Alumni</a></li>
+          <li><a href="https://www.dundee.ac.uk/parents" target="_blank" rel="noopener noreferrer">Parents</a></li>
+          <li><a href="https://www.dundee.ac.uk" target="_blank" rel="noopener noreferrer">University website</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 University of Dundee Student Societies Hub &middot; IC20028 group project</p>
+        <a class="back-top" href="#top">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/common.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>
