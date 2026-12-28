@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile settings | Student Societies Hub | University of Dundee</title>
+  <meta name="description" content="Change your username and profile photo.">
+  <meta name="theme-color" content="#4365e2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Main header & navigation -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="University of Dundee Student Societies Hub – Home">
+        <span class="brand__mark"><img src="uni logo.png" alt="" width="50" height="45"></span>
+        <span class="brand__text">
+          <span class="brand__uni">University of Dundee</span>
+          <span class="brand__name">Student Societies Hub</span>
+        </span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open main menu">
+      <label for="nav-toggle" class="nav-toggle-label"><span class="bars" aria-hidden="true"></span> Menu</label>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="societies.html">Societies</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="events.html">Event Booking</a></li>
+          <li class="nav-cta"><a class="btn btn--primary" href="membership.html#join-form">Join a society</a></li>
+        </ul>
+      </nav>
+
+      <!-- Profile icon and menu, filled in by js/common.js -->
+      <div class="account" id="account"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb">
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">Profile settings</li>
+        </ol>
+        <h1>Profile settings</h1>
+        <p>Change your username and profile photo.</p>
+      </div>
+    </section>
+
+    <section class="section section--grey">
+      <div class="container account-box" id="profile" hidden>
+        <div class="alert alert--success" role="status" id="profile-success" hidden>
+          <span class="alert__icon" aria-hidden="true">&#10004;</span>
+          <div><h3>Saved</h3><p></p></div>
+        </div>
+        <div class="alert alert--error" role="alert" id="profile-error" hidden>
+          <span class="alert__icon" aria-hidden="true">!</span>
+          <div><h3>There is a problem</h3><p></p></div>
+        </div>
+
+        <div class="form-card">
+          <h2>Profile photo</h2>
+          <div class="photo-row">
+            <div id="photo-preview"></div>
+            <div>
+              <div class="photo-buttons">
+                <button type="button" class="btn btn--primary" id="photo-choose">Add photo</button>
+                <button type="button" class="btn btn--secondary" id="photo-remove" hidden>Remove photo</button>
+              </div>
+              <p class="form-note">Use a JPG, PNG or WebP picture. It is cropped to a square.</p>
+            </div>
+          </div>
+          <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" aria-label="Choose a profile photo" hidden>
+        </div>
+
+        <div class="form-card">
+          <h2>Username</h2>
+          <form action="#" method="post" id="username-form">
+            <div class="form-group">
+              <label for="username">Username <span class="req">*</span></label>
+              <span class="hint">3 to 30 letters, numbers and underscores. Nobody else can have the same one.</span>
+              <input type="text" id="username" name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <span class="field-error">Use 3 to 30 letters, numbers or underscores only.</span>
+            </div>
+            <button type="submit" class="btn btn--primary">Save username</button>
+          </form>
+        </div>
+
+        <div class="form-card">
+          <h2>Your details</h2>
+          <dl class="details" id="details"></dl>
+          <p class="form-note">Is something wrong? <a href="contact.html">Contact us</a>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img src="uni logo.png" alt="University of Dundee" width = "50" height = "45">
+          <span class="brand__text">
+            <span class="brand__uni">University of Dundee</span>
+            <span class="brand__name">Student Societies Hub</span>
+          </span>
+        </a>
+        <address>
+          University of Dundee<br>
+          Nethergate, Dundee<br>
+          DD1 4HN, Scotland, UK<br>
+          <a href="mailto:societies@dundee.ac.uk">societies@dundee.ac.uk</a>
+        </address>
+        <div class="social" aria-label="Social media">
+          <a href="https://www.facebook.com/UniversityofDundee" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/dundeeuni/" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+          <a href="https://www.youtube.com/universityofdundee" target="_blank" rel="noopener" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="societies.html">All societies</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="events.html">Event booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get involved</h2>
+        <ul>
+          <li><a href="membership.html#join-form">Join a society</a></li>
+          <li><a href="events.html#booking">Book an event</a></li>
+          <li><a href="start-society.html">Start a new society</a></li>
+          <li><a href="committee-resources.html">Committee resources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
+          <li><a href="contact.html">Contact us</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="cookies.html">Cookie preferences</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>University</h2>
+        <ul>
+          <li><a href="https://www.dundee.ac.uk/students" target="_blank" rel="noopener noreferrer">Students</a></li>
+          <li><a href="https://www.dundee.ac.uk/staff" target="_blank" rel="noopener noreferrer">Staff</a></li>
+          <li><a href="https://www.dundee.ac.uk/alumni" target="_blank" rel="noopener noreferrer">Alumni</a></li>
+          <li><a href="https://www.dundee.ac.uk/parents" target="_blank" rel="noopener noreferrer">Parents</a></li>
+          <li><a href="https://www.dundee.ac.uk" target="_blank" rel="noopener noreferrer">University website</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 University of Dundee Student Societies Hub &middot; IC20028 group project<br>This is a student project, not an official University of Dundee website.</p>
+        <a class="back-top" href="#top">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

@@ -45,7 +45,7 @@ function readToken(req) {
 }
 
 // Log a student in: remember them and give the browser a cookie
-function startSession(res, studentId) {
+function startSession(req, res, studentId) {
   const now = Date.now();
   for (const [token, session] of sessions) {
     if (session.expires < now) {
@@ -58,7 +58,8 @@ function startSession(res, studentId) {
 
   // httpOnly: page scripts cannot read the cookie
   // sameSite: other websites cannot use it to send forms
-  res.cookie('session', token, { httpOnly: true, sameSite: 'lax', maxAge: SESSION_HOURS * 60 * 60 * 1000 });
+  // secure: online the cookie is only sent over https
+  res.cookie('session', token, { httpOnly: true, sameSite: 'lax', secure: req.secure, maxAge: SESSION_HOURS * 60 * 60 * 1000 });
 }
 
 // The student ID of the logged in student, or '' if nobody is logged in
@@ -73,7 +74,7 @@ function loggedInId(req) {
 // Log out
 function endSession(req, res) {
   sessions.delete(readToken(req));
-  res.clearCookie('session', { httpOnly: true, sameSite: 'lax' });
+  res.clearCookie('session', { httpOnly: true, sameSite: 'lax', secure: req.secure });
 }
 
 module.exports = { hashPassword, passwordMatches, startSession, loggedInId, endSession };

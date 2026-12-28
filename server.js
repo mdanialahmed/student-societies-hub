@@ -8,7 +8,6 @@ const fs = require('fs');
 const crypto = require('crypto');
 
 const app = express();
-const PORT = 3000;
 
 
 // Read the secret settings (MySQL password, AI key) from the .env file
@@ -26,6 +25,12 @@ try {
   // there is no .env file
 }
 
+// On this computer the port is 3000, a hosting service chooses its own
+const PORT = process.env.PORT || 3000;
+
+// The hosting service has the setting NODE_ENV=production
+const ONLINE = process.env.NODE_ENV === 'production';
+
 // The chatbot's answers come from chatbot.js
 const { answerChat, describeMode } = require('./chatbot');
 
@@ -34,16 +39,41 @@ const { checkLevel, checkCourse } = require('./public/js/courses'); // the list 
 const { hashPassword, passwordMatches, startSession, loggedInId, endSession } = require('./accounts');
 
 
-// Connect to MySQL (the password is DB_PASSWORD in the .env file)
+// Where is MySQL?
+// Online: the hosting service gives one address, mysql://user:password@host:port/name
+// On this computer: localhost, with DB_PASSWORD from the .env file
+function databaseLogin() {
+  if (process.env.MYSQL_URL) {
+    const address = new URL(process.env.MYSQL_URL);
+    return {
+      host: address.hostname,
+      port: Number(address.port) || 3306,
+      user: decodeURIComponent(address.username),
+      password: decodeURIComponent(address.password)
+    };
+  }
+  return { host: 'localhost', user: 'root', password: process.env.DB_PASSWORD || '' };
+}
+
+// Connect to MySQL
 const db = mysql.createPool({
-  host: 'localhost',
-  user: 'root',
-  password: process.env.DB_PASSWORD || '',
+  ...databaseLogin(),
   database: 'student_societies',
-  allowPublicKeyRetrieval: true, // MySQL 8+ login without TLS, only safe on this same computer
+  allowPublicKeyRetrieval: true, // MySQL 8+ login without TLS, only safe on this computer or the host's private network
   dateStrings: true // keep dates as plain text
 });
 
+
+if (ONLINE) {
+  // Visitors arrive through the host's own server, which passes on their address and https
+  app.set('trust proxy', 1);
+
+  // Student project: ask search engines not to list it
+  app.use((req, res, next) => {
+    res.set('X-Robots-Tag', 'noindex');
+    next();
+  });
+}
 
 // Read JSON requests and serve the public folder
 app.use(express.json());
@@ -311,7 +341,7 @@ app.post('/api/signup', async (req, res) => {
         username
       ]
     ));
-    startSession(res, clean(data.student_id));
+    startSession(req, res, clean(data.student_id));
     res.status(201).json({ message: 'Account created' });
   } catch (err) {
     if (err.code === 'ER_DUP_ENTRY') {
@@ -337,7 +367,7 @@ app.post('/api/login', async (req, res) => {
       recentWrongLogins(req.ip).push(Date.now());
       return res.status(401).json({ message: 'The student ID or password is not correct.' });
     }
-    startSession(res, rows[0].student_id);
+    startSession(req, res, rows[0].student_id);
     res.json({ message: 'Logged in' });
   } catch (err) {
     sendServerError(res, err);
@@ -725,7 +755,9 @@ app.listen(PORT, async (error) => {
     console.log('Connected to MySQL database "student_societies"');
   } catch (err) {
     console.log('Could not connect to MySQL: ' + err.message);
-    console.log('Check that MySQL is running, that WEBSITE_DB.sql has been run, and that DB_PASSWORD in .env is correct.');
+    console.log(ONLINE
+      ? 'Check the MYSQL_URL setting, and that WEBSITE_DB.sql has been run on the online database.'
+      : 'Check that MySQL is running, that WEBSITE_DB.sql has been run, and that DB_PASSWORD in .env is correct.');
     return;
   }
 

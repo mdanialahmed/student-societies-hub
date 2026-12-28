@@ -55,6 +55,24 @@ Make sure MySQL is running, open the project folder, then:
 `node server.js` and open http://localhost:3000. Stop the server with `Ctrl + C`.
 No need to reinstall packages or recreate the database; your data stays.
 
+## Put it online (Railway)
+
+The same code runs on your computer and online. The host needs two settings:
+
+| Setting | Value |
+|---|---|
+| `NODE_ENV` | `production` |
+| `MYSQL_URL` | `${{MySQL.MYSQL_URL}}` (Railway fills in the address of its MySQL database) |
+
+Optional: `GEMINI_API_KEY` for the chatbot's AI mode. Do not upload `.env`.
+
+1. In Railway, make a project from the GitHub repository and add a MySQL database to it.
+2. Add the settings above to the website service.
+3. In the MySQL service, switch on public access, connect with MySQL Workbench, run `WEBSITE_DB.sql` once, then switch public access off.
+4. In the website service, choose Generate Domain to get the web address.
+
+The online database is separate from the one on your computer. Uploading new code never changes its data.
+
 ## What happens when you use the site
 
 ```
